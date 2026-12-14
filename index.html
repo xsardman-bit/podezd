@@ -109,6 +109,16 @@ window.addEventListener('load', function () {
   lock();
 });
 </script>
+<script>
+// телефоны с плотным экраном: больше 900 строк не рисуем (это ровно 3 точки на пиксель игры)
+(function () {
+  var real = window.devicePixelRatio || 1;
+  Object.defineProperty(window, 'devicePixelRatio', { configurable: true, get: function () {
+    var side = Math.min(window.innerWidth, window.innerHeight) || 900;
+    return Math.min(real, Math.max(1, 900 / side));
+  } });
+})();
+</script>
 
 	</head>
 	<body>
@@ -128,7 +138,7 @@ window.addEventListener('load', function () {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":23382752,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":23383728,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
